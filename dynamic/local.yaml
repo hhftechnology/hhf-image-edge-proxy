@@ -1,0 +1,2 @@
+# Explicitly empty routing table, for loopback health preview only.
+http: {}

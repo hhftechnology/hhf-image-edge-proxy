@@ -1,0 +1,15 @@
+# Local preview only: no Docker socket provider, no dashboard/API, no public TLS/ACME.
+entryPoints:
+  web:
+    address: ":8080"
+ping:
+  entryPoint: web
+providers:
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+api:
+  dashboard: false
+  insecure: false
+log:
+  level: INFO

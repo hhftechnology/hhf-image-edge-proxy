@@ -1,0 +1,20 @@
+http:
+  routers:
+    synthetic:
+      rule: "PathPrefix(`/demo/`)"
+      entryPoints: [web]
+      service: synthetic
+      middlewares: [strip, marker]
+  services:
+    synthetic:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:18080"
+  middlewares:
+    strip:
+      stripPrefix:
+        prefixes: ["/demo"]
+    marker:
+      headers:
+        customResponseHeaders:
+          X-HHF-Smoke: "private-routing-pass"
